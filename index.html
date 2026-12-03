@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Формулы на ладони — физика ЕГЭ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Формулы на ладони, главная"><span class="brand-mark">ƒ</span><span>формулы<span class="brand-muted">/</span><br>на ладони</span></a>
+      <span class="header-label">ФИЗИКА · ЕГЭ</span>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <div class="eyebrow"><span></span> ТРЕНИРОВКА ПАМЯТИ</div>
+        <h1 id="page-title">Физика<br><span>в карточках.</span></h1>
+        <p>Вспомни формулу или её название, затем переверни карточку и проверь себя.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-symbol">ƒ</span><span class="art-star">✳</span><span class="art-dot"></span><span class="art-caption">ЗНАТЬ<br>ЗНАЧИТ<br>ПОНИМАТЬ</span></div>
+    </section>
+
+    <section class="study" aria-labelledby="study-heading">
+      <div class="study-heading">
+        <div><div class="eyebrow section-eyebrow"><span></span> ВЫБЕРИ ТЕМУ</div><h2 id="study-heading">Время вспомнить</h2></div>
+        <p>Нажми на карточку, чтобы увидеть ответ <span>↘</span></p>
+      </div>
+      <div class="section-navigation">
+        <button class="section-arrow" id="sections-prev" type="button" aria-label="Предыдущие темы" aria-controls="sections-scroll">‹</button>
+        <div class="section-scroll" id="sections-scroll" tabindex="0" aria-label="Разделы физики"><div class="section-list" id="sections"></div></div>
+        <button class="section-arrow" id="sections-next" type="button" aria-label="Следующие темы" aria-controls="sections-scroll">›</button>
+      </div>
+      <div class="cards-toolbar">
+        <div><h3 id="current-section">Все разделы</h3><span id="card-count" class="card-count"></span></div>
+        <button id="shuffle" class="shuffle" type="button"><span aria-hidden="true">↻</span> Перемешать</button>
+      </div>
+      <div id="cards" class="cards" aria-live="polite"></div>
+      <div class="more-wrap"><button id="more" class="more" type="button">Показать ещё <span aria-hidden="true">↓</span></button></div>
+      <p class="error" id="error" hidden>Не удалось загрузить карточки. Проверьте, что файл data.js находится рядом с этой страницей.</p>
+      <p class="source-note"><span>*</span> Формулы, помеченные *, отсутствуют в кодификаторе и в случае их использования, необходимо сначала их вывести.</p>
+    </section>
+  </main>
+  <footer class="shell footer"><span>ФОРМУЛЫ НА ЛАДОНИ</span><span>Подготовка к ЕГЭ по физике</span></footer>
+</body>
+</html>
