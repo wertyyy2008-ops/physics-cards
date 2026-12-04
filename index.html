@@ -10,12 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
+  <script defer src="terms.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
+  <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-message">
+    <div class="welcome-heart" aria-hidden="true">♥</div>
+    <h2 id="welcome-title">Привет, любимая ♡</h2>
+    <p id="welcome-message">Зашла позаниматься? Помни, я люблю тебя. Хорошего тебе времяпрепровождения, у тебя всё получится!</p>
+    <button id="welcome-close" type="button">Начать заниматься ♥</button>
+  </dialog>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <a class="brand" href="#top" aria-label="Формулы на ладони, главная"><span class="brand-mark">ƒ</span><span>формулы<span class="brand-muted">/</span><br>на ладони</span></a>
+      <a class="brand" href="#top" aria-label="С любовью к физике, главная"><span class="brand-mark">♥</span><span>с любовью<br>к физике</span></a>
       <span class="header-label">ФИЗИКА · ЕГЭ</span>
     </div>
   </header>
@@ -23,13 +30,19 @@
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
         <div class="eyebrow"><span></span> ТРЕНИРОВКА ПАМЯТИ</div>
-        <h1 id="page-title">Физика<br><span>в карточках.</span></h1>
-        <p>Вспомни формулу или её название, затем переверни карточку и проверь себя.</p>
+        <h1 id="page-title">Физика<br><span>с любовью.</span></h1>
+        <p>Любимая, ты всё сможешь ♡</p>
       </div>
-      <div class="intro-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-symbol">ƒ</span><span class="art-star">✳</span><span class="art-dot"></span><span class="art-caption">ЗНАТЬ<br>ЗНАЧИТ<br>ПОНИМАТЬ</span></div>
+      <div class="intro-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-symbol">♥</span><span class="art-star">✳</span><span class="art-dot"></span><span class="art-caption">БЕЗ ОШИБОК<br>НЕ БЫВАЕТ<br>ПОБЕД</span></div>
     </section>
 
     <section class="study" aria-labelledby="study-heading">
+      <nav class="mode-nav" aria-label="Выбери занятие">
+        <button type="button" class="mode-button active" data-mode="formulas" aria-pressed="true">Формулы</button>
+        <button type="button" class="mode-button" data-mode="terms" aria-pressed="false">Термины</button>
+        <button type="button" class="mode-button" data-mode="quiz" aria-pressed="false">Тест ♡</button>
+      </nav>
+      <div id="study-cards">
       <div class="study-heading">
         <div><div class="eyebrow section-eyebrow"><span></span> ВЫБЕРИ ТЕМУ</div><h2 id="study-heading">Время вспомнить</h2></div>
         <p>Нажми на карточку, чтобы увидеть ответ <span>↘</span></p>
@@ -47,8 +60,27 @@
       <div class="more-wrap"><button id="more" class="more" type="button">Показать ещё <span aria-hidden="true">↓</span></button></div>
       <p class="error" id="error" hidden>Не удалось загрузить карточки. Проверьте, что файл data.js находится рядом с этой страницей.</p>
       <p class="source-note"><span>*</span> Формулы, помеченные *, отсутствуют в кодификаторе и в случае их использования, необходимо сначала их вывести.</p>
+      </div>
+      <section id="quiz" hidden aria-label="Тест по физике">
+        <div id="quiz-setup" class="quiz-panel">
+          <h2>Проверим себя? ♡</h2><p>Выбери тему и количество вопросов.</p>
+          <fieldset class="quiz-kind"><legend>Что будем повторять?</legend><label><input type="radio" name="quiz-kind" value="formulas" checked> Формулы</label><label><input type="radio" name="quiz-kind" value="terms"> Термины</label><label><input type="radio" name="quiz-kind" value="mixed"> Микс</label></fieldset>
+          <label id="quiz-topic-label">Тема</label>
+          <div class="topic-picker" id="topic-picker">
+            <button type="button" id="quiz-topic-toggle" class="topic-picker-toggle" aria-labelledby="quiz-topic-label quiz-topic-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="quiz-topic-list"><span id="quiz-topic-value">Все разделы</span><span class="topic-chevron" aria-hidden="true">⌄</span></button>
+            <div id="quiz-topic-list" class="topic-picker-list" role="listbox" aria-labelledby="quiz-topic-label" hidden></div>
+            <select id="quiz-topic" tabindex="-1" aria-hidden="true" hidden></select>
+          </div>
+          <label for="quiz-count">Количество вопросов</label><input id="quiz-count" type="number" min="1" value="20" inputmode="numeric">
+          <p id="quiz-available"></p><button id="quiz-start" class="quiz-primary" type="button">Начать тест ♥</button>
+        </div>
+        <div id="quiz-play" class="quiz-panel" hidden>
+          <p id="quiz-progress"></p><h2 id="quiz-question">Что это за формула?</h2><div id="quiz-formula" class="quiz-formula"></div><div id="quiz-answers" class="quiz-answers"></div><p id="quiz-feedback" aria-live="polite"></p><button id="quiz-next" class="quiz-primary" type="button" hidden>Дальше →</button>
+        </div>
+        <div id="quiz-result" class="quiz-panel" hidden><h2>Ты молодец! ♡</h2><p id="quiz-score"></p><div id="quiz-review"></div><button id="quiz-restart" class="quiz-primary" type="button">Пройти ещё раз</button></div>
+      </section>
     </section>
   </main>
-  <footer class="shell footer"><span>ФОРМУЛЫ НА ЛАДОНИ</span><span>Подготовка к ЕГЭ по физике</span></footer>
+  <footer class="shell footer"><span>С ЛЮБОВЬЮ К ФИЗИКЕ ♥</span><span>Подготовка к ЕГЭ по физике</span></footer>
 </body>
 </html>
