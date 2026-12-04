@@ -633,7 +633,8 @@ function updateSectionArrows() {
 
 function createDeck() {
   const sections = selectedSection === -1 ? currentSections : [currentSections[selectedSection]];
-  deck = shuffle(sections.flatMap(section => (section.cards || []).map(card => ({ ...card, topic: section.title }))));
+  const cards = sections.flatMap(section => (section.cards || []).map(card => ({ ...card, topic: section.title })));
+  deck = mode === 'all-formulas' ? cards : shuffle(cards);
   deck = deck.map((card, index) => ({ ...card, formulaFirst: index % 2 === 0, flipped: false }));
   visibleCount = batchSize;
 }
@@ -661,6 +662,34 @@ function renderCards() {
   cardsElement.replaceChildren();
   sectionTitle.textContent = selectedSection === -1 ? 'Все разделы' : currentSections[selectedSection].title;
   countElement.textContent = `${deck.length} ${cardWord(deck.length)}`;
+  if (mode === 'all-formulas') {
+    const list = document.createElement('div');
+    list.className = 'formula-reference-list';
+    deck.slice(0, visibleCount).forEach((card, index) => {
+      const item = document.createElement('article');
+      item.className = 'formula-reference-item';
+      const header = document.createElement('div');
+      header.className = 'formula-reference-top';
+      const topic = document.createElement('span');
+      topic.className = 'card-topic';
+      topic.textContent = card.topic;
+      const number = document.createElement('span');
+      number.className = 'card-index';
+      number.textContent = String(index + 1).padStart(2, '0');
+      header.append(topic, number);
+      const formula = document.createElement('div');
+      renderCardContent(formula, card, true);
+      formula.classList.add('formula-reference-formula');
+      const definition = document.createElement('p');
+      definition.className = 'formula-reference-definition';
+      definition.textContent = card.definition;
+      item.append(header, formula, definition);
+      list.append(item);
+    });
+    cardsElement.append(list);
+    moreButton.hidden = visibleCount >= deck.length;
+    return;
+  }
   deck.slice(0, visibleCount).forEach((card, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -863,6 +892,7 @@ if (Array.isArray(window.FORMULA_SECTIONS) && window.FORMULA_SECTIONS.length) {
     if (mode === 'quiz') { quizSetup.hidden = false; quizPlay.hidden = true; quizResult.hidden = true; updateQuizCount(); return; }
     currentSections = mode === 'terms' ? window.TERM_SECTIONS : window.FORMULA_SECTIONS;
     document.querySelector('.source-note').hidden = mode === 'terms';
+    shuffleButton.hidden = mode === 'all-formulas';
     selectedSection = -1; sectionsScroll.scrollLeft = 0; createDeck(); renderSections(); renderCards(); updateSectionArrows();
   }));
   renderQuizTopics();
