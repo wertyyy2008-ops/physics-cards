@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script defer src="data.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body>
   <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-message">
@@ -64,7 +64,7 @@
       <section id="quiz" hidden aria-label="Тест по физике">
         <div id="quiz-setup" class="quiz-panel">
           <h2>Проверим себя? ♡</h2><p>Выбери тему и количество вопросов.</p>
-          <fieldset class="quiz-kind"><legend>Что будем повторять?</legend><label><input type="radio" name="quiz-kind" value="formulas" checked> Формулы</label><label><input type="radio" name="quiz-kind" value="terms"> Термины</label><label><input type="radio" name="quiz-kind" value="mixed"> Микс</label></fieldset>
+          <fieldset class="quiz-kind"><legend>Что будем повторять?</legend><label><input type="radio" name="quiz-kind" value="formulas" checked> Формулы</label><label><input type="radio" name="quiz-kind" value="formula-name"> Название → формула</label><label><input type="radio" name="quiz-kind" value="terms"> Термины</label><label><input type="radio" name="quiz-kind" value="mixed"> Микс</label></fieldset>
           <label id="quiz-topic-label">Тема</label>
           <div class="topic-picker" id="topic-picker">
             <button type="button" id="quiz-topic-toggle" class="topic-picker-toggle" aria-labelledby="quiz-topic-label quiz-topic-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="quiz-topic-list"><span id="quiz-topic-value">Все разделы</span><span class="topic-chevron" aria-hidden="true">⌄</span></button>

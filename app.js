@@ -812,10 +812,10 @@ function renderQuizTopics() {
 
 function renderQuizPrompt(container, card) {
   container.replaceChildren();
-  if (card.kind === 'terms') {
+  if (card.kind === 'terms' || card.kind === 'formula-name') {
     const term = document.createElement('strong');
     term.className = 'quiz-term';
-    term.textContent = card.formula;
+    term.textContent = card.kind === 'formula-name' ? card.definition : card.formula;
     container.append(term);
     return;
   }
@@ -829,26 +829,50 @@ function showQuestion() {
   const card = quizDeck[quizIndex];
   quizAnswered = false;
   document.querySelector('#quiz-progress').textContent = `Вопрос ${quizIndex + 1} из ${quizDeck.length}`;
-  document.querySelector('#quiz-question').textContent = card.kind === 'terms' ? 'Что означает этот термин?' : 'Что это за формула?';
+  const questionTitle = {
+    terms: 'Что означает этот термин?',
+    'formula-name': 'Выбери формулу по её названию',
+    formulas: 'Что это за формула?'
+  };
+  document.querySelector('#quiz-question').textContent = questionTitle[card.kind] || questionTitle.formulas;
   const formula = document.querySelector('#quiz-formula');
   renderQuizPrompt(formula, card);
   const answers = document.querySelector('#quiz-answers');
   answers.replaceChildren();
   const answerSections = card.kind === 'terms' ? window.TERM_SECTIONS : window.FORMULA_SECTIONS;
-  const allDefinitions = [...new Set(answerSections.flatMap(section => section.cards.map(item => item.definition)))];
-  const options = shuffle([card.definition, ...shuffle(allDefinitions.filter(value => value !== card.definition)).slice(0, 3)]);
+  const options = card.kind === 'formula-name'
+    ? shuffle([
+      card,
+      ...shuffle(answerSections.flatMap(section => section.cards.map(item => ({ ...item, topic: section.title })))
+        .filter(item => item.formulaImage !== card.formulaImage)).slice(0, 3)
+    ])
+    : shuffle([card.definition, ...shuffle([...new Set(answerSections.flatMap(section => section.cards.map(item => item.definition)))].filter(value => value !== card.definition)).slice(0, 3)]);
+  answers.classList.toggle('formula-options', card.kind === 'formula-name');
   options.forEach(option => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = option;
+    if (card.kind === 'formula-name') {
+      const image = document.createElement('img');
+      image.src = option.formulaImage;
+      image.alt = option.definition;
+      button.setAttribute('aria-label', option.definition);
+      button.append(image);
+    } else {
+      button.textContent = option;
+    }
     button.addEventListener('click', () => {
       if (quizAnswered) return;
       quizAnswered = true;
-      const correct = option === card.definition;
+      const correct = card.kind === 'formula-name' ? option.formulaImage === card.formulaImage : option === card.definition;
       button.classList.add(correct ? 'correct' : 'incorrect');
       if (!correct) quizMistakes.push({ card, answer: option });
-      answers.querySelectorAll('button').forEach(item => { item.disabled = true; if (item.textContent === card.definition) item.classList.add('correct'); });
-      document.querySelector('#quiz-feedback').textContent = correct ? 'Умница, всё верно! ♥' : `Ничего страшного, ты учишься ♡ Правильный ответ — ${card.definition.replace(/[.]+$/, '')}.`;
+      answers.querySelectorAll('button').forEach((item, index) => {
+        item.disabled = true;
+        const isCorrect = card.kind === 'formula-name' ? options[index].formulaImage === card.formulaImage : item.textContent === card.definition;
+        if (isCorrect) item.classList.add('correct');
+      });
+      const correction = card.kind === 'formula-name' ? 'Правильная формула отмечена зелёным.' : `Правильный ответ — ${card.definition.replace(/[.]+$/, '')}.`;
+      document.querySelector('#quiz-feedback').textContent = correct ? 'Умница, всё верно! ♥' : `Ничего страшного, ты учишься ♡ ${correction}`;
       document.querySelector('#quiz-next').hidden = false;
     });
     answers.append(button);
@@ -867,9 +891,18 @@ function finishQuiz() {
     const row = document.createElement('div');
     row.className = 'quiz-review-item';
     const prompt = document.createElement('div'); prompt.className = 'quiz-review-prompt'; renderQuizPrompt(prompt, card);
-    const yours = document.createElement('p'); yours.textContent = `Твой ответ: ${answer}`;
-    const correct = document.createElement('p'); correct.textContent = `Правильный ответ: ${card.definition}`;
-    row.append(prompt, yours, correct); review.append(row);
+    if (card.kind === 'formula-name') {
+      const yours = document.createElement('p'); yours.textContent = 'Твой вариант';
+      const yourImage = document.createElement('img'); yourImage.src = answer.formulaImage; yourImage.alt = answer.definition;
+      const correct = document.createElement('p'); correct.textContent = 'Правильная формула';
+      const correctImage = document.createElement('img'); correctImage.src = card.formulaImage; correctImage.alt = card.definition;
+      row.append(prompt, yours, yourImage, correct, correctImage);
+    } else {
+      const yours = document.createElement('p'); yours.textContent = `Твой ответ: ${answer}`;
+      const correct = document.createElement('p'); correct.textContent = `Правильный ответ: ${card.definition}`;
+      row.append(prompt, yours, correct);
+    }
+    review.append(row);
   });
 }
 
